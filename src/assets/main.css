@@ -1,1 +1,97 @@
 @import 'tailwindcss';
+
+@font-face {
+  font-family: Antonio;
+  src: url('./fonts/Antonio-VariableFont_wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Spartan;
+  src: url('./fonts/Spartan-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-neutral-950: #000000;
+  --color-neutral-300: #d8d8d8;
+  --color-neutral-0: #ffffff;
+  --color-aqua-100: #b1d5e2;
+  --color-aqua-50: #def4fc;
+  --color-navy-950: #070724;
+  --color-teal-400: #1ec1a2;
+  --color-purple-600: #6d2ed5;
+  --color-bronze-700: #b87d43;
+  --color-red-500: #d83a34;
+  --color-orange-600: #ffc97c;
+  --color-amber-400: #eda249;
+  --color-blue-600: #2d68f0;
+  --color-sky-400: #419ebb;
+  --font-antonio: 'Antonio', sans-serif;
+  --font-spartan: 'Spartan', sans-serif;
+  --spacing: 0.5rem;
+}
+
+@utility preset-1 {
+  @apply font-antonio text-[5rem]/[130%];
+}
+
+@utility preset-2 {
+  @apply font-antonio text-5xl/[130%];
+}
+
+@utility preset-3 {
+  @apply font-antonio text-[2.5rem]/[130%] tracking-[-0.09375rem];
+}
+
+@utility preset-4 {
+  @apply font-antonio text-[1.75rem]/[130%] tracking-[-0.0625rem];
+}
+
+@utility preset-5 {
+  @apply font-antonio text-2xl/[130%] tracking-[-0.0625rem];
+}
+
+@utility preset-6 {
+  @apply font-antonio text-xl/[130%] tracking-[-0.046875rem];
+}
+
+@utility preset-7 {
+  @apply font-spartan font-bold text-[0.9375rem]/[165%] tracking-[0.084375rem];
+}
+
+@utility preset-8 {
+  @apply font-spartan text-sm/[180%];
+}
+
+@utility preset-8-bold {
+  @apply font-spartan font-bold text-sm/[180%];
+}
+
+@utility preset-9 {
+  @apply font-spartan text-xs/[210%];
+}
+
+@utility preset-9-bold {
+  @apply font-spartan font-bold text-xs/[210%] tracking-[0.15625rem];
+}
+
+@utility preset-10 {
+  @apply font-spartan text-[0.6875rem]/[200%];
+}
+
+@utility preset-10-bold {
+  @apply font-spartan font-bold text-[0.6875rem]/[225%] tracking-[0.0625rem];
+}
+
+@utility preset-11 {
+  @apply font-spartan text-[0.5625rem]/[275%] tracking-[0.125rem];
+}
+
+@utility preset-12 {
+  @apply font-spartan text-[0.5rem]/[200%] tracking-[0.046875rem];
+}
