@@ -29,10 +29,11 @@ const geologyImage = computed(() => getGeologyPng(props.p.images.geology))
 </script>
 
 <template>
-  <main>
-    <div role="tablist">
-      <base-tab v-for="tab in tabs" :key="tab.id" :active="activeTab === tab.id" @click="activeTab = tab.id">{{
-        tab.labelSmall }}</base-tab>
+  <main class="flex flex-col items-center">
+    <div role="tablist" class="flex gap-6 pt-2.5">
+      <base-tab v-for="tab in tabs" :key="tab.id" :active="activeTab === tab.id" @click="activeTab = tab.id"
+        class="min-w-10">{{
+          tab.labelSmall }}</base-tab>
     </div>
     <p>{{ currentTabContent }}</p>
     <component :is="planetImage" v-if="planetImage" />
