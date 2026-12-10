@@ -1,7 +1,7 @@
 <script setup lang="ts" vapor>
 import { ref } from 'vue';
-import Hamburger from '../../assets/images/icon-hamburger.svg?component'
-import Chevron from '../../assets/images/icon-chevron.svg?component'
+import Hamburger from '@/assets/images/icon-hamburger.svg?component'
+import Chevron from '@/assets/images/icon-chevron.svg?component'
 import planetData from '@/data/data.json'
 
 interface Styling {
