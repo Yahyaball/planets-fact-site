@@ -10,4 +10,10 @@
   <RouterView />
 </template>
 
-<style scoped></style>
+<style scoped>
+@reference "./assets/main.css";
+
+:global(body) {
+  @apply bg-navy-950 text-neutral-0 bg-[url('./assets/images/background-stars.svg')];
+}
+</style>
