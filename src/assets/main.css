@@ -89,9 +89,9 @@
 }
 
 @utility preset-11 {
-  @apply font-spartan text-[0.5625rem]/[275%] tracking-[0.125rem];
+  @apply font-spartan font-bold text-[0.5625rem]/[275%] tracking-[0.125rem];
 }
 
 @utility preset-12 {
-  @apply font-spartan text-[0.5rem]/[200%] tracking-[0.046875rem];
+  @apply font-spartan font-bold text-[0.5rem]/[200%] tracking-[0.046875rem];
 }

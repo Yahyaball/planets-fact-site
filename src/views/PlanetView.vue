@@ -11,8 +11,8 @@ const props = defineProps({
 
 const tabs = [
   { id: 'overview', labelSmall: 'Overview', label: 'Overview' },
-  { id: 'structure', labelSmall: 'Overview', label: 'Internal Structure' },
-  { id: 'surface', labelSmall: 'Overview', label: 'Surface Geology' },
+  { id: 'structure', labelSmall: 'Structure', label: 'Internal Structure' },
+  { id: 'surface', labelSmall: 'Surface', label: 'Surface Geology' },
 ]
 
 type TabId = (typeof tabs)[number]['id']
@@ -31,11 +31,10 @@ const geologyImage = computed(() => getGeologyPng(props.p.images.geology))
 <template>
   <main>
     <div role="tablist">
-      <base-tab v-for="tab in tabs" :key="tab.id" :aria-selected="activeTab === tab.id"
-        @click="activeTab = tab.id"></base-tab>
+      <base-tab v-for="tab in tabs" :key="tab.id" :active="activeTab === tab.id" @click="activeTab = tab.id">{{
+        tab.labelSmall }}</base-tab>
     </div>
     <p>{{ currentTabContent }}</p>
-    <base-tab>Ku botakin aja rambutnya</base-tab>
     <component :is="planetImage" v-if="planetImage" />
     <component :is="internalImage" v-if="internalImage" />
     <img v-if="geologyImage" :src="geologyImage" alt="">
