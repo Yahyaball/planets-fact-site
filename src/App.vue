@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import MobileMenu from './components/menu-bar/MobileMenu.vue';
+import MobileMenu from './components/MobileMenu.vue';
 
 </script>
 
