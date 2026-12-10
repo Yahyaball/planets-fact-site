@@ -1,2 +1,6 @@
 /// <reference types="vite/client" />
-/// <reference types="vite-svg-loader" />
+declare module '*.svg?component' {
+  import type { VaporComponent } from 'vue'
+  const component: VaporComponent
+  export default component
+}

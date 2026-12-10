@@ -4,11 +4,16 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
-import svgLoader from 'vite-svg-loader'
+import svgSfc from 'vite-plugin-svg-sfc'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueDevTools(), tailwindcss(), svgLoader()],
+  plugins: [
+    vue({ features: { vapor: true } }),
+    vueDevTools(),
+    tailwindcss(),
+    svgSfc({ mark: 'component', responsive: false }),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

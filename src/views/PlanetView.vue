@@ -1,4 +1,6 @@
-<script setup lang="ts" vapor></script>
+<script setup lang="ts" vapor>
+
+</script>
 
 <template>
   asassaadsad
