@@ -1,4 +1,5 @@
-<script setup lang="ts" vapor></script>
+<script setup lang="ts" vapor>
+</script>
 
 <template>
   <h1 class="font-spartan">You did it!</h1>
@@ -6,6 +7,7 @@
     Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
     documentation
   </p>
+  <RouterView />
 </template>
 
 <style scoped></style>
