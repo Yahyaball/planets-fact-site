@@ -26,13 +26,15 @@ const currentTabContent = computed(() => {
 const planetImage = computed(() => getPlanetSvg(props.p.images.planet))
 const internalImage = computed(() => getPlanetSvg(props.p.images.internal))
 const geologyImage = computed(() => getGeologyPng(props.p.images.geology))
+
+// TODO: Build planet description
 </script>
 
 <template>
   <main class="flex flex-col items-center">
     <div role="tablist" class="flex gap-6 pt-2.5">
       <base-tab v-for="tab in tabs" :key="tab.id" :active="activeTab === tab.id" @click="activeTab = tab.id"
-        class="min-w-10">{{
+        class="min-w-10" :planet="p.name">{{
           tab.labelSmall }}</base-tab>
     </div>
     <p>{{ currentTabContent }}</p>

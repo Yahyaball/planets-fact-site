@@ -3,38 +3,7 @@ import { ref } from 'vue';
 import Hamburger from '@/assets/images/icon-hamburger.svg?component'
 import Chevron from '@/assets/images/icon-chevron.svg?component'
 import planetData from '@/data/data.json'
-
-interface Styling {
-  color: string;
-}
-
-type PlanetData = (typeof planetData)[number]
-const colorStyle: Record<PlanetData["name"], Styling> = {
-  Mercury: {
-    color: 'bg-sky-400'
-  },
-  Venus: {
-    color: 'bg-amber-400'
-  },
-  Earth: {
-    color: 'bg-purple-600'
-  },
-  Mars: {
-    color: 'bg-orange-600'
-  },
-  Jupiter: {
-    color: 'bg-red-500'
-  },
-  Saturn: {
-    color: 'bg-bronze-700'
-  },
-  Uranus: {
-    color: 'bg-teal-400'
-  },
-  Neptune: {
-    color: 'bg-blue-600'
-  },
-}
+import { colorStyle } from '@/utils/planetColors';
 
 const isOpen = ref(false)
 </script>
