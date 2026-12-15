@@ -16,7 +16,7 @@ const isOpen = ref(false)
       </span>
       <button type="button" :aria-expanded="isOpen" aria-label="Toggle navigation menu"
         class="cursor-pointer opacity-[24.87%]" @click="isOpen = !isOpen">
-        <Hamburger aria-hidden="true" />
+        <Hamburger aria-hidden="true" class="w-3" />
       </button>
     </div>
     <hr class="h-px w-full border-neutral-0/20" />
@@ -30,7 +30,7 @@ const isOpen = ref(false)
                 <span :class="[colorStyle[planet.name]?.color, 'size-2.5 inline-block rounded-full']"></span>
                 {{ planet.name }}
               </div>
-              <Chevron aria-hidden="true" />
+              <Chevron aria-hidden="true" class="h-1" />
             </RouterLink>
             <hr class="h-px w-full border-white/10 group-last:hidden">
           </li>

@@ -12,7 +12,13 @@ export default defineConfig({
     vue({ features: { vapor: true } }),
     vueDevTools(),
     tailwindcss(),
-    svgSfc({ mark: 'component', responsive: false }),
+    svgSfc({
+      mark: 'component',
+      responsive: false,
+      svgo: {
+        plugins: ['preset-default', 'removeDimensions'],
+      },
+    }),
   ],
   resolve: {
     alias: {
