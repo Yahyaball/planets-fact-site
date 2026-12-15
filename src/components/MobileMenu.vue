@@ -1,11 +1,21 @@
 <script setup lang="ts" vapor>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import Hamburger from '@/assets/images/icon-hamburger.svg?component'
 import Chevron from '@/assets/images/icon-chevron.svg?component'
 import planetData from '@/data/data.json'
 import { colorStyle } from '@/utils/planetColors';
+import { useScrollLock } from '@vueuse/core';
 
 const isOpen = ref(false)
+const isLocked = useScrollLock(document.body)
+
+watch(isOpen, (open) => {
+  isLocked.value = open
+  window.scrollTo({
+    top: 0,
+    behavior: 'instant'
+  })
+})
 </script>
 
 <template>
@@ -21,7 +31,7 @@ const isOpen = ref(false)
     </div>
     <hr class="h-px w-full border-neutral-0/20" />
     <Transition name="nav">
-      <nav v-if="isOpen" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] pt-5.5 px-3 z-10">
+      <nav v-if="isOpen" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] py-5.5 px-3 z-10 overflow-auto">
         <ul class="flex flex-col gap-2.5">
           <li v-for="planet in planetData" :key="planet.name" class="flex flex-col gap-2.5 group">
             <RouterLink :to="`/${planet.name.toLowerCase()}`" class="flex items-center justify-between"
