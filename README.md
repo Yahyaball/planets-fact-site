@@ -45,8 +45,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Yahyaball/planets-fact-site)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: https://github.com/Yahyaball/planets-fact-site
+- Live Site URL: https://yahyaball.github.io/planets-fact-site/
 
 ## My process
 
