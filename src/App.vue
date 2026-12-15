@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" vapor>
 import { ref, watch } from 'vue';
 import { useMediaQuery } from '@vueuse/core';
 import MenuBar from './components/MenuBar.vue';
@@ -10,9 +10,6 @@ const isMobileMenuOpen = ref(false)
 watch(isTablet, (tablet) => {
   if (tablet) isMobileMenuOpen.value = false
 })
-</script>
-
-<script setup lang="ts" vapor>
 </script>
 
 <template>
