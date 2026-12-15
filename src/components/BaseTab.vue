@@ -1,5 +1,5 @@
 <script setup lang="ts" vapor>
-import { colorStyle } from '@/utils/planetColors';
+import { planetStyle } from '@/utils/planetStyle';
 
 defineProps<{
   active: boolean
@@ -12,6 +12,6 @@ defineProps<{
     class="cursor-pointer preset-11 uppercase text-neutral-0/50 aria-selected:text-neutral-0 gap-0.25 flex flex-col group transition-colors">
     <slot />
     <hr
-      :class="[colorStyle[planet]?.color, 'h-0.5 border-0 opacity-0 group-aria-selected:opacity-100 transition-opacity duration-220 ease-in-out']">
+      :class="[planetStyle[planet]?.color, 'h-0.5 border-0 opacity-0 group-aria-selected:opacity-100 transition-opacity duration-220 ease-in-out']">
   </button>
 </template>

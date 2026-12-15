@@ -3,7 +3,7 @@ import { ref, watch } from 'vue';
 import Hamburger from '@/assets/images/icon-hamburger.svg?component'
 import Chevron from '@/assets/images/icon-chevron.svg?component'
 import planetData from '@/data/data.json'
-import { colorStyle } from '@/utils/planetColors';
+import { planetStyle } from '@/utils/planetStyle';
 import { useScrollLock } from '@vueuse/core';
 
 const isOpen = ref(false)
@@ -37,7 +37,7 @@ watch(isOpen, (open) => {
             <RouterLink :to="`/${planet.name.toLowerCase()}`" class="flex items-center justify-between"
               @click="isOpen = false">
               <div class="preset-7 uppercase flex gap-3">
-                <span :class="[colorStyle[planet.name]?.color, 'size-2.5 inline-block rounded-full']"></span>
+                <span :class="[planetStyle[planet.name]?.color, 'size-2.5 inline-block rounded-full']"></span>
                 {{ planet.name }}
               </div>
               <Chevron aria-hidden="true" class="h-1" />

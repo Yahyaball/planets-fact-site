@@ -2,6 +2,7 @@
 import BaseTab from '@/components/BaseTab.vue';
 import { getGeologyPng, getPlanetSvg } from '@/data/planetImages';
 import { computed, ref } from 'vue';
+import { planetStyle } from '@/utils/planetStyle';
 import Source from '@/assets/images/icon-source.svg?component'
 import InfoCard from '@/components/InfoCard.vue';
 const props = defineProps({
@@ -29,7 +30,7 @@ const geologyImage = computed(() => getGeologyPng(props.p.images.geology))
 <template>
   <main class="flex flex-col items-center flex-1 p-3">
     <div class="flex flex-col items-center">
-      <div role="tablist" class="flex gap-6 pt-2.5">
+      <div role="tablist" class="flex w-[calc(100%-3rem)] max-w-42 justify-between pt-2.5">
         <base-tab v-for="tab in tabs" :key="tab.id" :active="activeTab === tab.id" @click="activeTab = tab.id"
           class="min-w-10" :planet="p.name">{{
             tab.labelSmall }}</base-tab>
@@ -38,11 +39,11 @@ const geologyImage = computed(() => getGeologyPng(props.p.images.geology))
     </div>
     <div class="flex flex-col flex-1 gap-3.5 w-full">
       <div class="flex flex-col items-center flex-1 gap-2">
-        <div class="relative flex-1 flex items-center py-8 min-h-45">
-          <component :is="internalImage" v-if="activeTab === 'structure'" class="w-[224px] h-auto" />
-          <component :is="planetImage" v-else class="w-[224px]" />
+        <div class="relative flex-1 flex items-center py-8 min-h-[clamp(24rem,13.504rem+44.784vw,35rem)]">
+          <component :is="internalImage" v-if="activeTab === 'structure'" :class="planetStyle[p.name]?.size" />
+          <component :is="planetImage" v-else :class="planetStyle[p.name]?.size" />
           <img v-if="activeTab === 'geology'" :src="geologyImage" alt="" draggable="false"
-            class="absolute select-none pointer-events-none h-12.5 right-1/2 translate-x-1/2 translate-y-3/4">
+            class="absolute select-none pointer-events-none h-[clamp(6.25rem,3.268rem+12.723vw,9.375rem)] right-1/2 translate-x-1/2 translate-y-3/4">
         </div>
         <div class="min-h-[14.6875rem] text-center flex flex-col justify-between items-center">
           <div class="flex flex-col gap-2">
