@@ -47,8 +47,8 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
       </div>
       <div class="h-px w-dvw bg-neutral-0/20"></div>
     </div>
-    <div class="flex flex-col flex-1 gap-3.5 w-full">
-      <div class="flex flex-col items-center flex-1 gap-2 lg:flex-row">
+    <div class="flex flex-col flex-1 gap-3.5 w-full lg:justify-center">
+      <div class="flex flex-col items-center max-lg:flex-1 gap-2 lg:flex-row">
         <div
           class="relative overflow-hidden flex-1 flex items-center min-h-[clamp(16rem,6.1rem+42.239vw,26.375rem)] lg:min-h-[clamp(36.375rem,23.452rem+20.192vw,41.625rem)] lg:min-w-[clamp(36.375rem,23.452rem+20.192vw,41.625rem)] justify-center">
           <Transition :name="transitionName">
