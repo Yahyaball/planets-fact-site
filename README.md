@@ -1,104 +1,215 @@
-# Frontend Mentor - Planets fact site
+# Frontend Mentor - Planets fact site solution
 
-![Design preview for the Planets fact site coding challenge](./preview.jpg)
+![Vue.js](https://img.shields.io/badge/vue.js-%2335495e.svg?style=for-the-badge&logo=vuedotjs&logoColor=%234FC08D)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![VueUse](https://img.shields.io/badge/vueuse-%2335495e.svg?style=for-the-badge&logo=vueuse&logoColor=%234FC08D)
+![Frontend Mentor](https://img.shields.io/badge/Frontend_Mentor-%233F54A3.svg?style=for-the-badge&logo=frontendmentor&logoColor=white)
 
-## Welcome! 👋
+This is a solution to the [Planets fact site challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/planets-fact-site-gazqN8w_f). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+## Table of contents
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+## Overview
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this 8-page planets fact site and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-If you choose to use a JS-heavy approach, we provide a local `data.json` file for the planets. This means you'll be able to pull the data from there instead of using the separate `.html` files.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the app depending on their device's screen size
 - See hover states for all interactive elements on the page
 - View each planet page and toggle between "Overview", "Internal Structure", and "Surface Geology"
+- Navigate between all eight planets from the mobile menu or tablet/desktop navigation bar
+- Use the controls with a keyboard, with reduced motion respected and decorative imagery hidden from assistive tech
 
-### Want some support on the challenge?
+### Screenshots
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+| Device  | Viewport | Screenshot                                       |
+| ------- | -------- | ------------------------------------------------ |
+| Mobile  | 375px    | ![Mobile screenshot](./screenshots/mobile.png)   |
+| Tablet  | 768px    | ![Tablet screenshot](./screenshots/tablet.png)   |
+| Desktop | 1440px   | ![Desktop screenshot](./screenshots/desktop.png) |
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [GitHub repository](https://github.com/Yahyaball/planets-fact-site)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-All the required assets for this project are in the `/assets` folder. The assets are already exported for the correct screen size and optimized. Some images are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project.
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5 markup
+- CSS custom properties via Tailwind CSS 4 `@theme` and `@utility`
+- Flexbox and fluid `clamp()` sizing
+- Mobile-first workflow
+- [Vue 3](https://vuejs.org/) - Vapor mode (`createVaporApp`, `<script setup vapor>`)
+- [Vue Router 5](https://router.vuejs.org/) - data-driven routes and `vue-router/experimental/vapor` components
+- [TypeScript](https://www.typescriptlang.org/) - typed props, data inference, and `VaporComponent` declarations
+- [Vite 8](https://vite.dev/) - build tool and `import.meta.glob` asset discovery
+- [Tailwind CSS 4](https://tailwindcss.com/) - styling, design tokens, and typographic presets
+- [VueUse](https://vueuse.org/) - `useMediaQuery`, `useScrollLock`, `onKeyStroke`
+- [vite-plugin-svg-sfc](https://github.com/jpkleemans/vite-plugin-svg-sfc) - SVGs as Vapor components (`?component`)
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### What I learned
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+#### 1. Vapor mode is a different runtime, not just a compiler flag
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+The app boots with `createVaporApp()` so the Virtual DOM runtime never ships. Because `createRouter()` does not register VDOM components in a Vapor app, the experimental Vapor `<RouterLink>` and `<RouterView>` are registered manually:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```ts
+import { createVaporApp, type VaporComponent } from 'vue'
+import { RouterLink, RouterView } from 'vue-router/experimental/vapor'
 
-## Building your project
+const app = createVaporApp(App as unknown as VaporComponent)
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+app.use(router)
+app.component('RouterLink', RouterLink)
+app.component('RouterView', RouterView)
+app.mount('#app')
+```
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+Vapor supports template-only SFCs and `<script setup>`, so every template uses `<script setup lang="ts" vapor>`. `App.vue` keeps its state composables in a standard script block alongside the Vapor template block. The smaller API surface is the trade-off: Options API patterns, `getCurrentInstance()`, and VDOM-only features are not available. Vue Router's Vapor components are still experimental, so the Router version and Vapor registration need to be checked together on every build.
 
-## Deploying your project
+#### 2. One view and one JSON file can drive all eight planet routes
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+Instead of duplicating eight page components, `planetData` generates the routes and each route passes its planet object as a prop:
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+```ts
+const planetRoutes = planetData.map((p) => ({
+  path: `/${p.name.toLowerCase()}`,
+  name: p.name,
+  component: PlanetView,
+  meta: { title: p.name },
+  props: { p },
+}))
+```
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+A catch-all route renders the 404 page, and `/` redirects to Earth. Route metadata drives `document.title` during navigation. Keeping one `PlanetView` also means the selected information tab stays in local state when switching planets, which is a deliberate UX decision rather than accidental state reuse.
 
-## Create a custom `README.md`
+#### 3. JSON-driven images need explicit Vite glob handling
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+`data.json` stores paths rather than imported modules, so `import.meta.glob` builds filename-to-module maps at compile time. SVGs are imported eagerly as Vapor components with `?component`; geology PNGs are imported as URLs:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+```ts
+const planetSvgModules = import.meta.glob<VaporComponent>('/src/assets/images/*.svg', {
+  eager: true,
+  query: '?component',
+  import: 'default',
+})
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+const filename = (path: string) => path.slice(path.lastIndexOf('/') + 1)
+```
 
-## Submitting your solution
+`vite-plugin-svg-sfc` is configured with `responsive: false` and SVGO's `removeDimensions`, so the SVG's intrinsic dimensions do not fight the Tailwind `clamp()` width classes. That keeps each planet's size responsive without per-planet image components.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+#### 4. Tailwind only sees complete class strings
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+Planet colors, active underlines, and image widths live in a typed `planetStyle` lookup. The underline deliberately repeats the full static utility class:
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+```ts
+Mercury: {
+  color: 'bg-sky-400',
+  underline: 'after:bg-sky-400',
+  size: 'w-[clamp(6.938rem,2.584rem+18.575vw,11.5rem)] lg:w-[clamp(12.875rem,-0.048rem+20.192vw,18.125rem)]',
+}
+```
 
-## Sharing your solution
+An earlier version assembled classes like `` `after:bg-${color}` `` at runtime. That looked correct in the template but produced no CSS because Tailwind scans source files for complete class names. Moving the complete strings into `planetStyle.ts` and verifying the generated `after:bg-*` rules in the build output fixed the missing active indicators.
 
-There are multiple places you can share your solution:
+#### 5. Mobile navigation needs scroll, `inert`, and focus choreography
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community).
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+The mobile drawer combines several small behaviors: VueUse's `useScrollLock(document.documentElement)` stops page scrolling, the app wrapper gets `:inert="isMobileMenuOpen"` so background content leaves the tab order, and the drawer closes on route changes and link clicks. The Escape handler is guarded so it only acts while the menu is open, then returns focus to the toggle:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+```ts
+onKeyStroke('Escape', (e) => {
+  if (!props.open) return
+  e.preventDefault()
+  emit('update:open', false)
+  hamburgerButton.value?.focus()
+})
+```
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+The drawer also uses `translateX` transitions only when `prefers-reduced-motion: no-preference`, so reduced-motion users get an instant open/close.
 
-## Got feedback for us?
+The information controls use the same principle of matching semantics to behavior. They originally used `role="tab"`/`aria-selected` without arrow-key navigation or roving tabindex, which is an incomplete tab pattern. They now form a labeled group of `aria-pressed` toggle buttons. Decorative planet artwork and icon SVGs are `aria-hidden="true"`, and redundant `aria-live` regions were removed. The remaining accessibility work is tracked below.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+#### 6. Transitions are keyed to state and disabled at the source
 
-**Have fun building!** 🚀
+The active view drives both the image and the transition name. Switching to "Internal Structure" keys the image to `internal` and uses `wipe-left`; switching back uses `wipe-right`. The direction computed from the tab decides which CSS clip-path animation plays, and the `Transition` wraps only the image layer so the surrounding text and buttons do not move. The geology overlay uses its own scale transition and a `linear()` easing curve.
+
+Each transition is defined inside a reduced-motion media query rather than being shortened after the fact:
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
+}
+```
+
+With reduced motion enabled, state changes happen immediately and no transform, opacity, or clip-path animation runs.
+
+### Continued development
+
+- **Complete keyboard/tab behavior** — either add arrow-key navigation, roving tabindex, and `tabpanel` wiring for a full WAI-ARIA tabs pattern, or keep the simpler pressed-button group and document it. Add explicit `:focus-visible` styles and test them on the dark palette.
+- **Accessibility polish** — increase the mobile hamburger hit area and improve its contrast, and test the scroll lock on a real iOS device. Add automated `axe` checks in CI so ARIA and contrast regressions are caught.
+- **Deployment** — add a host-specific SPA rewrite/fallback for `createWebHistory` (plus Vite `base` if hosting under a subpath), then replace the placeholder live site URL.
+- **Automated tests** — cover route generation, the 404 fallback, pressed-state switching, mobile menu focus return, and scroll locking with Vitest and Playwright.
+- **Persist view state** — mirror the selected information view in the URL or storage if deep-linking to a planet's structure or geology view is useful.
+- **Nuxt version** — rebuild the same data-driven planet site in Nuxt to compare file-based routing, SSR/SSG, and metadata handling against this Vapor SPA.
+
+### Useful resources
+
+- [Vue 3 docs](https://vuejs.org/) - Composition API, `<script setup>`, and component fundamentals.
+- [Vue Router: Vapor Mode](https://router.vuejs.org/experimental/vapor) - How Vapor apps register `RouterLink` and `RouterView`.
+- [VueUse](https://vueuse.org/) - `useMediaQuery`, `useScrollLock`, and `onKeyStroke` removed boilerplate from the responsive and menu behavior.
+- [Tailwind CSS 4: `@theme`](https://tailwindcss.com/docs/theme) - Design tokens without a config file.
+- [Vite: Glob Import](https://vite.dev/guide/features.html#glob-import) - Building filename-to-asset maps with `import.meta.glob`.
+- [vite-plugin-svg-sfc](https://github.com/jpkleemans/vite-plugin-svg-sfc) - Importing SVGs as Vapor components.
+- [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) - Gating transitions at the definition level.
+- [MDN: `inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inert) - Removing background content from interaction while the menu is open.
+- [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) - When a tab pattern is warranted and what it requires.
+- [web.dev: Learn Accessibility](https://web.dev/learn/accessibility/introduction) - A structured starting point beyond this project.
+
+### AI Collaboration
+
+**Tool:** [opencode](https://opencode.ai) (DeepSeek V4 Flash Free) as a paired mentor.
+
+**How I used it:**
+
+- **Concept coaching** — how Vue Vapor mode differs from the virtual-DOM build, why Vite needs explicit `?component` and `?url` glob handling, and why runtime-built Tailwind classes do not generate CSS.
+- **Debugging loops** — traced missing active underlines to Tailwind's static class scan, fixed the 404 page's nested link/button, and tightened mobile scroll locking, Escape handling, and focus return.
+- **Audits** — reviewed component boundaries, route structure, and accessibility semantics including toggle-group labels, `aria-pressed`, decorative SVG handling, and reduced-motion behavior.
+- **Verification** — re-ran `vue-tsc` and production builds, inspected generated CSS for the `after:bg-*` and `aria-pressed` variants, and captured README screenshots from the production build.
+
+**What worked:**
+
+- **Reproduce before fixing.** Inspecting the rendered page and generated CSS beat guessing at ARIA or styling fixes.
+- **One instruction → one checkpoint.** Every change stayed small enough to type-check and verify before moving on.
+- **Learner does the typing.** Hints and trade-offs came from the AI; the code was written by me, so I can explain every component.
+- **Document scope honestly.** Deferring a full tabs pattern and automated accessibility checks is better than shipping half-implemented keyboard behavior.
+
+**What didn't:**
+
+- Assuming dynamic Tailwind class strings would compile — they fail silently and leave no trace in the CSS bundle.
+- Treating ARIA roles as a rename — using `role="tab"` without arrow-key and roving-focus support creates a promise the UI does not keep.
+- Relying on a desktop browser for touch behavior — iOS scroll locking still needs a real-device pass.
+
+**Rule of thumb I'd keep:** treat AI output as a _hypothesis_. TypeScript, a production build, generated CSS, and a real device are the judges.
+
+## Author
+
+- Frontend Mentor - [@Yahyaball](https://www.frontendmentor.io/profile/Yahyaball)
