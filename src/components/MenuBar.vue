@@ -10,10 +10,10 @@ import { planetStyle } from '@/utils/planetStyle';
         The Planets
       </span>
       <nav aria-label="Planet navigation" class="flex flex-col items-center">
-        <ul class="flex gap-4 preset-10-bold uppercase opacity-75">
+        <ul class="flex gap-4 preset-10-bold uppercase">
           <li v-for="planet in planetData" :key="planet.name">
             <RouterLink :to="`/${planet.name.toLowerCase()}`"
-              :class="['relative after:h-0.5 after:w-full after:absolute after:-bottom-4.5 lg:after:-top-4.5 after:right-1/2 after:translate-x-1/2 after:opacity-0 after:transition-opacity', planetStyle[planet.name]?.underline]">
+              :class="['relative after:h-0.5 after:w-full after:absolute after:-bottom-4.5 lg:after:-top-4.5 after:right-1/2 after:translate-x-1/2 after:opacity-0 text-neutral-0/75 hover:text-neutral-0 transition-colors after:transition-opacity', planetStyle[planet.name]?.underline]">
               {{ planet.name }}
             </RouterLink>
           </li>

@@ -69,8 +69,8 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
               <p class="preset-10 lg:preset-8">{{ p[activeTab]?.content }}</p>
             </div>
             <p class="flex preset-9 items-center gap-0.5 lg:preset-8 lg:gap-1">
-              <span class="opacity-50">Source : <a :href="p[activeTab]?.source" target="_blank"
-                  rel="noopener noreferrer" class="font-bold underline">Wikipedia
+              <span class="text-neutral-0/50">Source : <a :href="p[activeTab]?.source" target="_blank"
+                  rel="noopener noreferrer" class="font-bold underline hover:text-neutral-0 transition-colors">Wikipedia
                 </a></span>
               <Source aria-hidden="true" class="w-1.5" />
             </p>

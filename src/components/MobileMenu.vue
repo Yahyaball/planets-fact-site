@@ -44,7 +44,7 @@ onKeyStroke('Escape', (e) => {
       </span>
       <button ref="hamburgerButton" type="button" :aria-expanded="open" aria-controls="mobile-navigation"
         aria-label="Toggle navigation menu" class="cursor-pointer" @click="emit('update:open', !open)">
-        <Hamburger aria-hidden="true" class="w-3 opacity-[24.87%]" />
+        <Hamburger aria-hidden="true" class="w-3 opacity-[24.87%] hover:opacity-50 transition-opacity" />
       </button>
     </div>
     <hr class="h-px w-full border-neutral-0/20" />
