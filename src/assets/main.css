@@ -33,6 +33,7 @@
   --color-sky-400: #419ebb;
   --font-antonio: 'Antonio', sans-serif;
   --font-spartan: 'Spartan', sans-serif;
+  --background-image-stars: url('./images/background-stars.svg');
   --spacing: 0.5rem;
 }
 

@@ -15,6 +15,6 @@ import MobileMenu from './components/MobileMenu.vue';
 @reference "./assets/main.css";
 
 :global(body) {
-  @apply bg-navy-950 text-neutral-0 bg-[url('./assets/images/background-stars.svg')];
+  @apply bg-navy-950 text-neutral-0 bg-stars;
 }
 </style>
