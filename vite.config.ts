@@ -8,6 +8,7 @@ import svgSfc from 'vite-plugin-svg-sfc'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/planets-fact-site/',
   plugins: [
     vue({ features: { vapor: true } }),
     vueDevTools(),
