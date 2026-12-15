@@ -1,14 +1,18 @@
 <script setup lang="ts">
+import { useMediaQuery } from '@vueuse/core';
+import MenuBar from './components/MenuBar.vue';
 import MobileMenu from './components/MobileMenu.vue';
 
+const isTablet = useMediaQuery('(min-width: 48rem)')
 </script>
 
 <script setup lang="ts" vapor>
 </script>
 
 <template>
-  <div class="min-h-dvh flex flex-col">
-    <MobileMenu />
+  <div class="min-h-dvh flex flex-col md:py-4">
+    <MenuBar v-if="isTablet" />
+    <MobileMenu v-else />
     <RouterView />
   </div>
 </template>
