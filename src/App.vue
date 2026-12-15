@@ -10,7 +10,7 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
 </script>
 
 <template>
-  <div class="min-h-dvh flex flex-col md:py-4">
+  <div class="min-h-dvh flex flex-col md:py-4 lg:pt-0 items-center">
     <MenuBar v-if="isTablet" />
     <MobileMenu v-else />
     <RouterView />

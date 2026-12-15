@@ -19,7 +19,7 @@ watch(isOpen, (open) => {
 </script>
 
 <template>
-  <header class="bg-navy-950">
+  <header class="bg-navy-950 w-full">
     <div class="relative flex items-center justify-between px-3 h-8.5">
       <span class="preset-4 uppercase">
         The Planets
