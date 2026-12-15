@@ -9,7 +9,7 @@ import { planetStyle } from '@/utils/planetStyle';
       <span class="preset-4 uppercase">
         The Planets
       </span>
-      <nav class="flex flex-col items-center">
+      <nav aria-label="Planet navigation" class="flex flex-col items-center">
         <ul class="flex gap-4 preset-10-bold uppercase opacity-75">
           <li v-for="planet in planetData" :key="planet.name">
             <RouterLink :to="`/${planet.name.toLowerCase()}`"

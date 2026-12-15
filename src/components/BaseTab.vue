@@ -8,10 +8,11 @@ defineProps<{
 </script>
 
 <template>
-  <button type="button" role="tab" :aria-selected="active"
-    class="cursor-pointer preset-11 uppercase text-neutral-0/50 aria-selected:text-neutral-0 gap-0.25 flex flex-col group transition-colors">
+  <button type="button" :aria-pressed="active"
+    class="cursor-pointer preset-11 uppercase text-neutral-0/50 aria-pressed:text-neutral-0 gap-0.25 flex flex-col group transition-colors">
     <slot />
-    <hr
-      :class="[planetStyle[planet]?.color, 'h-0.5 border-0 opacity-0 group-aria-selected:opacity-100 transition-opacity duration-220 ease-in-out']">
+    <span
+      :class="[planetStyle[planet]?.color, 'h-0.5 border-0 opacity-0 group-aria-pressed:opacity-100 transition-opacity duration-220 ease-in-out']">
+    </span>
   </button>
 </template>

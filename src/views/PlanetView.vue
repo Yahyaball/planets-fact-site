@@ -40,7 +40,7 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
 <template>
   <main class="flex flex-col items-center flex-1 px-3 pb-3 md:px-5 md:pb-0.5 max-w-137.5 w-full">
     <div v-if="!isTablet" class="flex flex-col items-center pt-2.5">
-      <div role="tablist" class="flex w-[calc(100%-3rem)] max-w-42 justify-between">
+      <div role="group" aria-label="Planet information view" class="flex w-[calc(100%-3rem)] max-w-42 justify-between">
         <base-tab v-for="tab in tabs" :key="tab.id" :active="activeTab === tab.id" @click="activeTab = tab.id"
           class="min-w-10" :planet="p.name">{{
             tab.labelSmall }}</base-tab>
@@ -53,7 +53,7 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
           class="relative overflow-hidden flex-1 flex items-center min-h-[clamp(16rem,6.1rem+42.239vw,26.375rem)] lg:min-h-[clamp(36.375rem,23.452rem+20.192vw,41.625rem)] lg:min-w-[clamp(36.375rem,23.452rem+20.192vw,41.625rem)] justify-center">
           <Transition :name="transitionName">
             <div :key="activeImageKey" class="w-fit h-fit">
-              <component :is="activePlanetImage" :class="planetStyle[p.name]?.size" />
+              <component :is="activePlanetImage" :class="planetStyle[p.name]?.size" aria-hidden="true" />
             </div>
           </Transition>
           <Transition name="geology">
@@ -64,17 +64,19 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
         <div class="md:flex md:justify-between md:w-full md:items-center lg:flex-col lg:w-43.75 lg:min-h-67.75">
           <div
             class="min-h-[14.6875rem] md:min-h-[15.8125rem] text-center flex flex-col justify-between items-center md:w-[21.1875rem] md:text-start md:items-start lg:h-auto lg:justify-start lg:gap-3 lg:flex-1">
-            <div class="flex flex-col gap-2 lg:gap-3" aria-live="polite">
+            <div class="flex flex-col gap-2 lg:gap-3">
               <h1 class="preset-3 uppercase lg:preset-1">{{ p.name }}</h1>
               <p class="preset-10 lg:preset-8">{{ p[activeTab]?.content }}</p>
             </div>
             <p class="flex preset-9 items-center gap-0.5 lg:preset-8 lg:gap-1">
               <span class="opacity-50">Source : <a :href="p[activeTab]?.source" target="_blank"
-                  class="font-bold underline">Wikipedia</a></span>
+                  rel="noopener noreferrer" class="font-bold underline">Wikipedia
+                </a></span>
               <Source aria-hidden="true" class="w-1.5" />
             </p>
           </div>
-          <ul v-if="isTablet" class="min-w-[17.5625rem] flex flex-col gap-2 lg:min-w-full">
+          <ul role="group" aria-label="Planet information view" v-if="isTablet"
+            class="min-w-[17.5625rem] flex flex-col gap-2 lg:min-w-full">
             <li v-for="(tab, i) in tabs" :key="tab.id">
               <BaseButton class="gap-2 lg:gap-3.75 w-full" :planet="p.name" :active="tab.id === activeTab"
                 @click="activeTab = tab.id">
@@ -87,7 +89,7 @@ const isTablet = useMediaQuery('(min-width: 48rem)')
           </ul>
         </div>
       </div>
-      <dl class="w-full flex flex-col gap-1 md:flex-row md:gap-1.25" aria-live="polite">
+      <dl class="w-full flex flex-col gap-1 md:flex-row md:gap-1.25">
         <InfoCard class="md:flex-1">
           <template #term>Rotation time</template>
           <template #definition>{{ p.rotation }}</template>

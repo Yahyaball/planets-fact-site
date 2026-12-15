@@ -15,8 +15,8 @@ const componentTag = computed(() => {
 </script>
 
 <template>
-  <component :is="componentTag" :to="to" :type="!to ? 'button' : undefined" :aria-selected="active ?? undefined"
-    :class="[planet && planetStyle[planet]?.color ? `${planetStyle[planet]?.color} not-aria-selected:bg-transparent ring-1 ring-inset aria-selected:ring-transparent ring-neutral-0/20` : 'bg-purple-600', 'cursor-pointer h-5 lg:h-6 p-1.5 preset-11 lg:preset-9-bold uppercase flex items-center transition-[background-color,box-shadow]']">
+  <component :is="componentTag" :to="to" :type="!to ? 'button' : undefined" :aria-pressed="active ?? undefined"
+    :class="[planet && planetStyle[planet]?.color ? `${planetStyle[planet]?.color} not-aria-pressed:bg-transparent ring-1 ring-inset aria-pressed:ring-transparent ring-neutral-0/20` : 'bg-purple-600', 'cursor-pointer h-5 lg:h-6 p-1.5 preset-11 lg:preset-9-bold uppercase flex items-center transition-[background-color,box-shadow]']">
     <slot></slot>
   </component>
 </template>
