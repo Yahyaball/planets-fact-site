@@ -1,5 +1,6 @@
 <script setup lang="ts" vapor>
 import planetData from '@/data/data.json'
+import { planetStyle } from '@/utils/planetStyle';
 </script>
 
 <template>
@@ -11,7 +12,8 @@ import planetData from '@/data/data.json'
       <nav class="flex flex-col items-center">
         <ul class="flex gap-4 preset-10-bold uppercase opacity-75">
           <li v-for="planet in planetData" :key="planet.name">
-            <RouterLink :to="`/${planet.name.toLowerCase()}`">
+            <RouterLink :to="`/${planet.name.toLowerCase()}`"
+              :class="['relative after:h-0.5 after:w-full after:absolute after:-bottom-4.5 lg:after:-top-4.5 after:right-1/2 after:translate-x-1/2 after:opacity-0 after:transition-opacity', `after:${planetStyle[planet.name]?.color ?? 'bg-white'}`]">
               {{ planet.name }}
             </RouterLink>
           </li>
@@ -21,3 +23,11 @@ import planetData from '@/data/data.json'
     <div class="h-px w-dvw bg-neutral-0/20"></div>
   </header>
 </template>
+
+<style scoped>
+@reference "../assets/main.css";
+
+.router-link-active {
+  @apply after:opacity-100;
+}
+</style>
