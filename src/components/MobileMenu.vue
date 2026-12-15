@@ -21,7 +21,7 @@ const isOpen = ref(false)
     </div>
     <hr class="h-px w-full border-neutral-0/20" />
     <Transition name="nav">
-      <nav v-if="isOpen" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] pt-5.5 px-3">
+      <nav v-if="isOpen" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] pt-5.5 px-3 z-10">
         <ul class="flex flex-col gap-2.5">
           <li v-for="planet in planetData" :key="planet.name" class="flex flex-col gap-2.5 group">
             <RouterLink :to="`/${planet.name.toLowerCase()}`" class="flex items-center justify-between"
