@@ -1,20 +1,23 @@
 <script setup lang="ts" vapor>
-import { ref, watch } from 'vue';
+import { watch } from 'vue';
 import Hamburger from '@/assets/images/icon-hamburger.svg?component'
 import Chevron from '@/assets/images/icon-chevron.svg?component'
 import planetData from '@/data/data.json'
 import { planetStyle } from '@/utils/planetStyle';
 import { useScrollLock } from '@vueuse/core';
 
-const isOpen = ref(false)
-const isLocked = useScrollLock(document.body)
+const props = defineProps<{
+  open: boolean
+}>()
 
-watch(isOpen, (open) => {
+const emit = defineEmits<{
+  'update:open': [value: boolean]
+}>()
+
+const isLocked = useScrollLock(document.documentElement)
+
+watch(() => props.open, (open) => {
   isLocked.value = open
-  window.scrollTo({
-    top: 0,
-    behavior: 'instant'
-  })
 })
 </script>
 
@@ -24,18 +27,18 @@ watch(isOpen, (open) => {
       <span class="preset-4 uppercase">
         The Planets
       </span>
-      <button type="button" :aria-expanded="isOpen" aria-label="Toggle navigation menu"
-        class="cursor-pointer opacity-[24.87%]" @click="isOpen = !isOpen">
+      <button type="button" :aria-expanded="open" aria-label="Toggle navigation menu"
+        class="cursor-pointer opacity-[24.87%]" @click="emit('update:open', !open)">
         <Hamburger aria-hidden="true" class="w-3" />
       </button>
     </div>
     <hr class="h-px w-full border-neutral-0/20" />
     <Transition name="nav">
-      <nav v-if="isOpen" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] py-5.5 px-3 z-30 overflow-auto">
+      <nav v-if="open" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] py-5.5 px-3 z-30 overflow-auto overscroll-contain">
         <ul class="flex flex-col gap-2.5">
           <li v-for="planet in planetData" :key="planet.name" class="flex flex-col gap-2.5 group">
             <RouterLink :to="`/${planet.name.toLowerCase()}`" class="flex items-center justify-between"
-              @click="isOpen = false">
+              @click="emit('update:open', false)">
               <div class="preset-7 uppercase flex gap-3">
                 <span :class="[planetStyle[planet.name]?.color, 'size-2.5 inline-block rounded-full']"></span>
                 {{ planet.name }}
