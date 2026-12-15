@@ -4,7 +4,10 @@ import Hamburger from '@/assets/images/icon-hamburger.svg?component'
 import Chevron from '@/assets/images/icon-chevron.svg?component'
 import planetData from '@/data/data.json'
 import { planetStyle } from '@/utils/planetStyle';
-import { useScrollLock } from '@vueuse/core';
+import { onKeyStroke, useScrollLock } from '@vueuse/core';
+import { useRoute } from 'vue-router';
+
+const route = useRoute()
 
 const props = defineProps<{
   open: boolean
@@ -18,6 +21,15 @@ const isLocked = useScrollLock(document.documentElement)
 
 watch(() => props.open, (open) => {
   isLocked.value = open
+})
+
+watch(() => route.path, (newPath) => {
+  if (newPath) emit('update:open', false)
+})
+
+onKeyStroke('Escape', (e) => {
+  e.preventDefault()
+  emit('update:open', false)
 })
 </script>
 
@@ -34,7 +46,9 @@ watch(() => props.open, (open) => {
     </div>
     <hr class="h-px w-full border-neutral-0/20" />
     <Transition name="nav">
-      <nav v-if="open" class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] py-5.5 px-3 z-30 overflow-auto overscroll-contain">
+      <nav v-if="open"
+        class="absolute bg-navy-950 w-full h-[calc(100dvh-4.3125rem)] py-5.5 px-3 z-30 overflow-auto overscroll-contain"
+        @touchmove.stop>
         <ul class="flex flex-col gap-2.5">
           <li v-for="planet in planetData" :key="planet.name" class="flex flex-col gap-2.5 group">
             <RouterLink :to="`/${planet.name.toLowerCase()}`" class="flex items-center justify-between"

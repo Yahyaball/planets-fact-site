@@ -16,8 +16,6 @@ import BaseButton from '@/components/BaseButton.vue';
         are still searching the cosmos for it. Let's get you back to where it
         all started.</p>
     </div>
-    <RouterLink to="/earth" class="w-full max-w-43.75">
-      <BaseButton class="w-full text-center justify-center">Back to Earth</BaseButton>
-    </RouterLink>
+    <BaseButton to="/earth" class="w-full text-center justify-center">Back to Earth</BaseButton>
   </main>
 </template>
